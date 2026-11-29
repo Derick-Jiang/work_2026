@@ -6,7 +6,7 @@
 │  ├─ llm.py            # OpenAI-compatible 调用 + Mock 模式
 │  ├─ sessions.py       # 内存会话存储（TTL + LRU）
 │  ├─ static/index.html # 浏览器聊天界面
-│  ├─ tests/test_api.py # 冒烟测试
+│  ├─ tests/test_api.py # 测试
 │  ├─ .env.example
 │  └─ requirements.txt
 └─ ...
@@ -15,15 +15,11 @@
 ```powershell
 cd chat_service
 
-
-
 # 启动
 D:\anaconda\envs\study\python.exe -m uvicorn chat_service.app:app `
   --host 127.0.0.1 --port 8000 --reload
 
-
 浏览器打开：<http://127.0.0.1:8000>
-
 
 | 变量 | 默认值 | 说明 |
 |---|---|---|
@@ -70,7 +66,6 @@ curl -X POST http://127.0.0.1:8000/api/chat \
   "usage": {"prompt_tokens": 30, "completion_tokens": 60, "total_tokens": 90}
 }
 ```
-
 ### 流式
 ```bash
 curl -N -X POST http://127.0.0.1:8000/api/chat/stream \
@@ -126,7 +121,6 @@ D:\anaconda\envs\study\python.exe -m unittest discover -s chat_service\tests -v
 ```powershell
 D:\anaconda\envs\study\python.exe chat_service\tests\test_api.py
 ```
-
 ## 设计说明
 
 - **人设**：默认系统提示词沿用“幽默、郭德纲风格、网络流行语”。
