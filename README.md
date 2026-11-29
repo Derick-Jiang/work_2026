@@ -4,7 +4,7 @@
 │  ├─ app.py            # FastAPI 入口、会话、SSE 流式接口
 │  ├─ config.py         # 从环境变量 / .env 读取配置
 │  ├─ llm.py            # OpenAI-compatible 调用 + Mock 模式
-│  ├─ sessions.py       # 内存会话存储（TTL + LRU）
+│  ├─ sessions.py       
 │  ├─ static/index.html # 浏览器聊天界面
 │  ├─ tests/test_api.py # 测试
 │  ├─ .env.example
